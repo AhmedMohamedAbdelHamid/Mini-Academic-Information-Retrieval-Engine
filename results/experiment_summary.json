@@ -1,0 +1,72 @@
+{
+  "python": "3.13.18",
+  "machine": "x86_64",
+  "system": "Linux",
+  "efficiency": {
+    "overall": {
+      "standard_comparisons": 454.6222222222222,
+      "skip_comparisons": 419.93333333333334,
+      "standard_ms": 0.035956945185185184,
+      "skip_ms": 0.04491532259259259,
+      "queries": 90,
+      "fewer_comparisons": 29,
+      "faster": 19
+    },
+    "by_category": {
+      "short-short": {
+        "standard_comparisons": 27.4,
+        "skip_comparisons": 32.06666666666667,
+        "standard_ms": 0.0020165977777777777,
+        "skip_ms": 0.002980248888888889,
+        "queries": 15,
+        "fewer_comparisons": 1,
+        "faster": 0
+      },
+      "short-medium": {
+        "standard_comparisons": 154.53333333333333,
+        "skip_comparisons": 124.33333333333333,
+        "standard_ms": 0.010501453333333332,
+        "skip_ms": 0.01141221111111111,
+        "queries": 15,
+        "fewer_comparisons": 10,
+        "faster": 5
+      },
+      "short-long": {
+        "standard_comparisons": 583.9333333333333,
+        "skip_comparisons": 327.26666666666665,
+        "standard_ms": 0.044085766666666665,
+        "skip_ms": 0.03344100666666667,
+        "queries": 15,
+        "fewer_comparisons": 14,
+        "faster": 14
+      },
+      "medium-medium": {
+        "standard_comparisons": 255.13333333333333,
+        "skip_comparisons": 276.26666666666665,
+        "standard_ms": 0.01861431111111111,
+        "skip_ms": 0.027624671111111113,
+        "queries": 15,
+        "fewer_comparisons": 0,
+        "faster": 0
+      },
+      "medium-long": {
+        "standard_comparisons": 570.3333333333334,
+        "skip_comparisons": 582.4666666666667,
+        "standard_ms": 0.043991704444444446,
+        "skip_ms": 0.062183317777777775,
+        "queries": 15,
+        "fewer_comparisons": 4,
+        "faster": 0
+      },
+      "long-long": {
+        "standard_comparisons": 1136.4,
+        "skip_comparisons": 1177.2,
+        "standard_ms": 0.09653183777777777,
+        "skip_ms": 0.13185048,
+        "queries": 15,
+        "fewer_comparisons": 0,
+        "faster": 0
+      }
+    }
+  }
+}

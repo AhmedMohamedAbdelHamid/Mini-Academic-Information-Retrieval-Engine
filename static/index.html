@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Academic IR Engine</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Mini Academic IR Engine</h1>
+    <p>Inverted index, Boolean, phrase and semantic retrieval over SciFact</p>
+  </div>
+  <fieldset id="settings">
+    <legend>Index settings</legend>
+    <label><input type="checkbox" id="opt-stop" checked> Remove stop words</label>
+    <label><input type="checkbox" id="opt-stem" checked> Stemming</label>
+  </fieldset>
+</header>
+<nav id="tabs"></nav>
+<main id="view" aria-live="polite"></main>
+<dialog id="doc"><article></article><form method="dialog"><button>Close</button></form></dialog>
+<div id="tip" hidden></div>
+<footer>Data: SciFact (Wadden et al., 2020), CC BY-NC, via BEIR. Model: all-MiniLM-L6-v2, Apache-2.0.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+category,query,expected,matches,oracle_matches,sample,passed
+Single term,robot,Documents containing the processed term,3,3,"[17877537, 96222213, 108886332]",True
+AND,medical AND image,Intersection of postings lists,11,11,"[5687200, 7224632, 8446324, 11884867, 12789595]",True
+OR,robot OR vision,Union without duplicate IDs,16,16,"[313394, 457630, 6776834, 7595742, 10536636]",True
+NOT,NOT medical NOT MRI,Documents containing neither term,4891,4891,"[5836, 7912, 18670, 19238, 33370]",True
+AND NOT,MRI NOT medical,MRI documents without 'medical',23,23,"[4983, 87758, 1472815, 2587396, 8524891]",True
+Multi-operator,deep AND learning NOT survey,"NOT, then AND, then OR",1,1,[79231308],True
+Exact phrase,"""deep learning""","Adjacent positions, not co-occurrence",0,0,[],True
+Exact phrase,"""stem cells""",Adjacent positions (a phrase that does occur),399,399,"[5836, 33370, 36474, 92499, 104130]",True
+No result,zzzrareterm AND unrelatedterm,Empty result without failure,0,0,[],True
