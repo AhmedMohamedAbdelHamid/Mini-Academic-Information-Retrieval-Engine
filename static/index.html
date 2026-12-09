@@ -3,26 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mini Academic IR Engine</title>
+<meta name="description" content="Search engine built from scratch: inverted index, Boolean, phrase and semantic retrieval over 5,183 scientific abstracts.">
+<title>Mini IR · Academic search engine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f65bd'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M19 19l6 6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem("ir.theme")||"null");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Mini Academic IR Engine</h1>
-    <p>Inverted index, Boolean, phrase and semantic retrieval over SciFact</p>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#Search" aria-label="Mini IR, home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><circle cx="14" cy="14" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M19 19l6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>Mini IR</b><small>Academic search engine</small></span>
+    </a>
+    <div class="actions">
+      <details class="menu" id="settings">
+        <summary>Index settings <span id="settings-note" class="muted"></span></summary>
+        <div class="pop">
+          <label class="switch"><input type="checkbox" id="opt-stop" checked><span>Remove stop words</span></label>
+          <label class="switch"><input type="checkbox" id="opt-stem" checked><span>Stemming</span></label>
+          <p class="muted">Applies to every page. The index is rebuilt automatically with these settings.</p>
+        </div>
+      </details>
+      <button type="button" id="theme" class="ghost" aria-label="Change colour theme">Auto</button>
+    </div>
   </div>
-  <fieldset id="settings">
-    <legend>Index settings</legend>
-    <label><input type="checkbox" id="opt-stop" checked> Remove stop words</label>
-    <label><input type="checkbox" id="opt-stem" checked> Stemming</label>
-  </fieldset>
+  <nav id="tabs" aria-label="Sections"></nav>
 </header>
-<nav id="tabs"></nav>
-<main id="view" aria-live="polite"></main>
-<dialog id="doc"><article></article><form method="dialog"><button>Close</button></form></dialog>
-<div id="tip" hidden></div>
-<footer>Data: SciFact (Wadden et al., 2020), CC BY-NC, via BEIR. Model: all-MiniLM-L6-v2, Apache-2.0.</footer>
+<main id="view" tabindex="-1"></main>
+<dialog id="doc" aria-label="Document"><article></article></dialog>
+<div id="tip" role="presentation" hidden></div>
+<footer>
+  <span>Data: SciFact (Wadden et al., 2020), CC BY-NC, via BEIR. Model: all-MiniLM-L6-v2, Apache-2.0.</span>
+  <span><a href="/docs">API documentation</a> · <a href="https://github.com/AhmedMohamedAbdelHamid/Mini-Academic-Information-Retrieval-Engine">Source code</a> · Press <kbd>/</kbd> to search</span>
+</footer>
 <script src="/static/app.js"></script>
 </body>
 </html>

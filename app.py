@@ -62,11 +62,16 @@ def search(q: str = Query(..., max_length=500), mode: Mode = "boolean",
 
 
 @app.get("/api/document/{doc_id}")
-def document(doc_id: int):
-    doc = index_for().documents.get(doc_id)
+def document(doc_id: int, q: str = Query("", max_length=500), stopwords: bool = True,
+             stemming: bool = True):
+    """One document. With `q`, also the surface words of the document that match the query."""
+    index = index_for(stopwords, stemming)
+    doc = index.documents.get(doc_id)
     if not doc:
         raise HTTPException(404, "No document with that ID.")
-    return {"doc_id": doc.doc_id, "title": doc.title, "text": doc.text}
+    terms = [t for t, _ in index.terms_of(q)] if q.strip() else []
+    return {"doc_id": doc.doc_id, "title": doc.title, "text": doc.text,
+            "highlight": engine.matched_words(index, doc.title + " " + doc.text, terms)}
 
 
 @app.get("/api/term")

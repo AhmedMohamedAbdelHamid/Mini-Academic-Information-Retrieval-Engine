@@ -42,3 +42,11 @@ def test_post_endpoints():
 ])
 def test_errors(url, status):
     assert client.get(url).status_code == status
+
+
+def test_document_highlight():
+    doc_id = client.get("/api/search?q=cancer").json()["results"][0]["doc_id"]
+    body = client.get(f"/api/document/{doc_id}?q=cancer+AND+cells").json()
+    assert body["title"] and body["text"]
+    assert any("cancer" in word for word in body["highlight"])
+    assert client.get(f"/api/document/{doc_id}").json()["highlight"] == []
